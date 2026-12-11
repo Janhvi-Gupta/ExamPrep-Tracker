@@ -1,21 +1,28 @@
 import 'package:flutter/material.dart';
+import 'screens/splash_screen.dart';
 
-void main(){
-  runApp(const MyApp());
+void main() {
+  runApp(const ExamPrepApp());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class ExamPrepApp extends StatelessWidget {
+  const ExamPrepApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Exam Prep Tracker',
       debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        appBar: AppBar(title: const Text('Exam Prep Tracker')),
-        body: const Center(child: Text('Hello'),)
+      theme: ThemeData(
+        useMaterial3: true,
+        brightness: Brightness.dark,
+        scaffoldBackgroundColor: const Color(0xFF121212),
+        colorScheme: const ColorScheme.dark(
+          primary: Color(0xFF66BB6A),
+          surface: Color(0xFF1E1E1E),
+        ),
       ),
+      home: const SplashScreen(),
     );
   }
 }
