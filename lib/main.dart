@@ -18,7 +18,7 @@ class ExamPrepApp extends StatelessWidget {
         brightness: Brightness.dark,
         scaffoldBackgroundColor: const Color(0xFF121212),
         colorScheme: const ColorScheme.dark(
-          primary: Color(0xFF66BB6A),
+          primary: Color.fromARGB(255, 168, 102, 187),
           surface: Color(0xFF1E1E1E),
         ),
       ),

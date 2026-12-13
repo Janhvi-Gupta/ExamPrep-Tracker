@@ -67,14 +67,14 @@ class _SplashScreenState extends State<SplashScreen>
                       color: const Color(0xFF1E1E1E),
                       shape: BoxShape.circle,
                       border: Border.all(
-                        color: const Color(0xFF66BB6A),
+                        color: const Color.fromARGB(255, 142, 102, 187),
                         width: 2,
                       ),
                     ),
                     child: const Icon(
                       Icons.school_rounded,
                       size: 80,
-                      color: Color(0xFF66BB6A),
+                      color: Color.fromARGB(255, 142, 102, 187),
                     ),
                   ),
                   const SizedBox(height: 32),

@@ -1,9 +1,12 @@
+import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../models/todo_item.dart';
 
 class StorageService {
   static const _nameKey = 'user_name';
   static const _classKey = 'user_class';
   static const _subjectsKey = 'user_subjects';
+  static const _todosKey = 'user_todos';
 
   static Future<void> saveUser({
     required String name,
@@ -34,5 +37,19 @@ class StorageService {
   static Future<List<String>> getSubjects() async {
     final prefs = await SharedPreferences.getInstance();
     return prefs.getStringList(_subjectsKey) ?? [];
+  }
+
+  static Future<void> saveTodos(List<TodoItem> todos) async {
+    final prefs = await SharedPreferences.getInstance();
+    final encoded = todos.map((todo) => jsonEncode(todo.toJson())).toList();
+    await prefs.setStringList(_todosKey, encoded);
+  }
+
+  static Future<List<TodoItem>> getTodos() async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getStringList(_todosKey) ?? [];
+    return raw
+        .map((item) =>TodoItem.fromJson(jsonDecode(item) as Map<String, dynamic>))
+        .toList();
   }
 }
