@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/todo_item.dart';
 import '../services/storage_service.dart';
+import '../theme/app_colors.dart';
 
 class TodoScreen extends StatefulWidget {
   const TodoScreen({super.key});
@@ -10,9 +11,6 @@ class TodoScreen extends StatefulWidget {
 }
 
 class _TodoScreenState extends State<TodoScreen> {
-  static const _green = Color(0xFF66BB6A);
-  static const _card = Color(0xFF1E1E1E);
-
   List<TodoItem> _todos = [];
   bool _loading = true;
 
@@ -76,21 +74,25 @@ class _TodoScreenState extends State<TodoScreen> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.checklist_rounded, size: 56, color: Colors.white24),
+            Icon(
+              Icons.checklist_rounded,
+              size: 56,
+              color: AppColors.textHint,
+            ),
             SizedBox(height: 16),
             Text(
               'No study goals yet',
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.w600,
-                color: Colors.white70,
+                color: AppColors.textSecondary,
               ),
             ),
             SizedBox(height: 6),
             Text(
               'Tap + to add your first goal',
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 14, color: Colors.white38),
+              style: TextStyle(fontSize: 14, color: AppColors.textHint),
             ),
           ],
         ),
@@ -103,7 +105,7 @@ class _TodoScreenState extends State<TodoScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
-        color: _card,
+        color: AppColors.card,
         borderRadius: BorderRadius.circular(16),
       ),
       child: Row(
@@ -114,7 +116,7 @@ class _TodoScreenState extends State<TodoScreen> {
               todo.done
                   ? Icons.check_box_rounded
                   : Icons.check_box_outline_blank_rounded,
-              color: todo.done ? _green : Colors.white54,
+              color: todo.done ? AppColors.accent : AppColors.iconMuted,
             ),
           ),
           Expanded(
@@ -122,22 +124,22 @@ class _TodoScreenState extends State<TodoScreen> {
               todo.title,
               style: TextStyle(
                 fontSize: 16,
-                color: todo.done ? Colors.white38 : Colors.white,
+                color: todo.done ? AppColors.textHint : AppColors.textPrimary,
                 decoration:
                     todo.done ? TextDecoration.lineThrough : TextDecoration.none,
-                decorationColor: Colors.white38,
+                decorationColor: AppColors.textHint,
               ),
             ),
           ),
           IconButton(
             onPressed: () => _openDialog(index: index),
             icon: const Icon(Icons.edit_outlined, size: 20),
-            color: Colors.white54,
+            color: AppColors.iconMuted,
           ),
           IconButton(
             onPressed: () => _delete(index),
             icon: const Icon(Icons.delete_outline_rounded, size: 20),
-            color: Colors.white54,
+            color: AppColors.iconMuted,
           ),
         ],
       ),
@@ -150,12 +152,14 @@ class _TodoScreenState extends State<TodoScreen> {
       backgroundColor: Colors.transparent,
       floatingActionButton: FloatingActionButton(
         onPressed: () => _openDialog(),
-        backgroundColor: _green,
-        foregroundColor: Colors.black,
+        backgroundColor: AppColors.accent,
+        foregroundColor: AppColors.onAccent,
         child: const Icon(Icons.add_rounded, size: 30),
       ),
       body: _loading
-          ? const Center(child: CircularProgressIndicator(color: _green))
+          ? const Center(
+              child: CircularProgressIndicator(color: AppColors.accent),
+            )
           : _todos.isEmpty
               ? _emptyState()
               : ListView.separated(
@@ -196,28 +200,39 @@ class _TodoDialogState extends State<_TodoDialog> {
   Widget build(BuildContext context) {
     final isNew = widget.initialText.isEmpty;
     return AlertDialog(
-      backgroundColor: const Color(0xFF1E1E1E),
-      title: Text(isNew ? 'New goal' : 'Edit goal'),
+      backgroundColor: AppColors.card,
+      title: Text(
+        isNew ? 'New goal' : 'Edit goal',
+        style: const TextStyle(color: AppColors.textPrimary),
+      ),
       content: TextField(
         controller: _controller,
         autofocus: true,
         textCapitalization: TextCapitalization.sentences,
+        style: const TextStyle(color: AppColors.textPrimary),
         decoration: const InputDecoration(
           hintText: 'e.g. Finish DS unit 3',
-          hintStyle: TextStyle(color: Colors.white38),
+          hintStyle: TextStyle(color: AppColors.textHint),
+          enabledBorder: UnderlineInputBorder(
+            borderSide: BorderSide(color: AppColors.mid),
+          ),
+          focusedBorder: UnderlineInputBorder(
+            borderSide: BorderSide(color: AppColors.accent),
+          ),
         ),
         onSubmitted: (value) => Navigator.of(context).pop(value),
       ),
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
+          style: TextButton.styleFrom(foregroundColor: AppColors.accentSoft),
           child: const Text('Cancel'),
         ),
         FilledButton(
           onPressed: () => Navigator.of(context).pop(_controller.text),
           style: FilledButton.styleFrom(
-            backgroundColor: const Color(0xFF66BB6A),
-            foregroundColor: Colors.black,
+            backgroundColor: AppColors.accent,
+            foregroundColor: AppColors.onAccent,
           ),
           child: const Text('Save'),
         ),

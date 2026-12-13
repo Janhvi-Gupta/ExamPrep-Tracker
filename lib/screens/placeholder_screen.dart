@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../theme/app_colors.dart';
 
 class PlaceholderScreen extends StatelessWidget {
   final String title;
@@ -16,20 +17,20 @@ class PlaceholderScreen extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 56, color: Colors.white24),
+          Icon(icon, size: 56, color: AppColors.textHint),
           const SizedBox(height: 16),
           Text(
             title,
             style: const TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.w600,
-              color: Colors.white70,
+              color: AppColors.textSecondary,
             ),
           ),
           const SizedBox(height: 6),
           const Text(
             'Coming soon',
-            style: TextStyle(fontSize: 14, color: Colors.white38),
+            style: TextStyle(fontSize: 14, color: AppColors.textHint),
           ),
         ],
       ),

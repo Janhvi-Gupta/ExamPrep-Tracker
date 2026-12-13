@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../theme/app_colors.dart';
 import 'placeholder_screen.dart';
 import 'todo_screen.dart';
 
@@ -10,15 +11,13 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  static const _green = Color(0xFF66BB6A);
-
   int _index = 2;
 
   static const List<String> _quotes = [
     'Do it for ego.',
     "it's you vs you.",
     'academic comeback era.',
-    'Lockin lockin',
+    'lock in!!',
     'Yes you can!',
   ];
 
@@ -53,7 +52,7 @@ class _HomeScreenState extends State<HomeScreen> {
               margin: const EdgeInsets.fromLTRB(16, 12, 16, 12),
               padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 20),
               decoration: BoxDecoration(
-                color: const Color(0xFF1E1E1E),
+                color: AppColors.card,
                 borderRadius: BorderRadius.circular(16),
               ),
               child: Text(
@@ -62,7 +61,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 style: const TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.w600,
-                  color: Colors.white,
+                  color: AppColors.textPrimary,
                 ),
               ),
             ),
@@ -76,9 +75,16 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
       ),
       bottomNavigationBar: NavigationBar(
-        backgroundColor: const Color(0xFF1E1E1E),
-        indicatorColor: const Color(0x3366BB6A),
+        backgroundColor: AppColors.card,
+        indicatorColor: const Color(0x33D3A79E),
         selectedIndex: _index,
+        labelTextStyle: WidgetStateProperty.resolveWith((states) {
+          final selected = states.contains(WidgetState.selected);
+          return TextStyle(
+            fontSize: 12,
+            color: selected ? AppColors.accent : AppColors.iconMuted,
+          );
+        }),
         onDestinationSelected: (value) {
           setState(() {
             _index = value;
@@ -86,30 +92,58 @@ class _HomeScreenState extends State<HomeScreen> {
         },
         destinations: const [
           NavigationDestination(
-            icon: Icon(Icons.calendar_month_rounded),
-            selectedIcon:
-                Icon(Icons.calendar_month_rounded, color: _green),
+            icon: Icon(
+              Icons.calendar_month_rounded,
+              color: AppColors.iconMuted,
+            ),
+            selectedIcon: Icon(
+              Icons.calendar_month_rounded,
+              color: AppColors.accent,
+            ),
             label: 'Calendar',
           ),
           NavigationDestination(
-            icon: Icon(Icons.trending_up_rounded),
-            selectedIcon: Icon(Icons.trending_up_rounded, color: _green),
+            icon: Icon(
+              Icons.trending_up_rounded,
+              color: AppColors.iconMuted,
+            ),
+            selectedIcon: Icon(
+              Icons.trending_up_rounded,
+              color: AppColors.accent,
+            ),
             label: 'Progress',
           ),
           NavigationDestination(
-            icon: Icon(Icons.check_circle_outline_rounded),
-            selectedIcon:
-                Icon(Icons.check_circle_rounded, color: _green),
+            icon: Icon(
+              Icons.check_circle_outline_rounded,
+              color: AppColors.iconMuted,
+            ),
+            selectedIcon: Icon(
+              Icons.check_circle_rounded,
+              color: AppColors.accent,
+            ),
             label: 'To-do',
           ),
           NavigationDestination(
-            icon: Icon(Icons.edit_note_rounded),
-            selectedIcon: Icon(Icons.edit_note_rounded, color: _green),
+            icon: Icon(
+              Icons.edit_note_rounded,
+              color: AppColors.iconMuted,
+            ),
+            selectedIcon: Icon(
+              Icons.edit_note_rounded,
+              color: AppColors.accent,
+            ),
             label: 'Notes',
           ),
           NavigationDestination(
-            icon: Icon(Icons.description_outlined),
-            selectedIcon: Icon(Icons.description_rounded, color: _green),
+            icon: Icon(
+              Icons.description_outlined,
+              color: AppColors.iconMuted,
+            ),
+            selectedIcon: Icon(
+              Icons.description_rounded,
+              color: AppColors.accent,
+            ),
             label: 'PYQs',
           ),
         ],

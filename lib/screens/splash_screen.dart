@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../services/storage_service.dart';
+import '../theme/app_colors.dart';
 import 'home_screen.dart';
 import 'onboarding_screen.dart';
 
@@ -64,17 +65,17 @@ class _SplashScreenState extends State<SplashScreen>
                   Container(
                     padding: const EdgeInsets.all(28),
                     decoration: BoxDecoration(
-                      color: const Color(0xFF1E1E1E),
+                      color: AppColors.card,
                       shape: BoxShape.circle,
                       border: Border.all(
-                        color: const Color.fromARGB(255, 142, 102, 187),
+                        color: AppColors.accent,
                         width: 2,
                       ),
                     ),
                     child: const Icon(
                       Icons.school_rounded,
                       size: 80,
-                      color: Color.fromARGB(255, 142, 102, 187),
+                      color: AppColors.accent,
                     ),
                   ),
                   const SizedBox(height: 32),
@@ -83,13 +84,16 @@ class _SplashScreenState extends State<SplashScreen>
                     style: TextStyle(
                       fontSize: 26,
                       fontWeight: FontWeight.w600,
-                      color: Colors.white,
+                      color: AppColors.textPrimary,
                     ),
                   ),
                   const SizedBox(height: 6),
                   const Text(
                     'be proud later',
-                    style: TextStyle(fontSize: 18, color: Colors.white60),
+                    style: TextStyle(
+                      fontSize: 18,
+                      color: AppColors.textSecondary,
+                    ),
                   ),
                 ],
               ),

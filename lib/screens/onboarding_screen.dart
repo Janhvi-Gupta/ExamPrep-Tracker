@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../services/storage_service.dart';
+import '../theme/app_colors.dart';
 import 'home_screen.dart';
 
 class OnboardingScreen extends StatefulWidget {
@@ -10,10 +11,6 @@ class OnboardingScreen extends StatefulWidget {
 }
 
 class _OnboardingScreenState extends State<OnboardingScreen> {
-  static const _green = Color(0xFF66BB6A);
-  static const _card = Color(0xFF1E1E1E);
-  static const _field = Color(0xFF2A2A2A);
-
   final _nameController = TextEditingController();
   final _classController = TextEditingController();
   final List<TextEditingController> _subjectControllers = [
@@ -78,9 +75,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   InputDecoration _decoration(String hint) {
     return InputDecoration(
       hintText: hint,
-      hintStyle: const TextStyle(color: Colors.white38),
+      hintStyle: const TextStyle(color: AppColors.textHint),
       filled: true,
-      fillColor: _field,
+      fillColor: AppColors.field,
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(14),
@@ -88,7 +85,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(14),
-        borderSide: const BorderSide(color: _green, width: 1.5),
+        borderSide: const BorderSide(color: AppColors.accent, width: 1.5),
       ),
     );
   }
@@ -104,14 +101,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               Container(
                 padding: const EdgeInsets.all(18),
                 decoration: BoxDecoration(
-                  color: _card,
+                  color: AppColors.card,
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: _green, width: 1.5),
+                  border: Border.all(color: AppColors.accent, width: 1.5),
                 ),
                 child: const Icon(
                   Icons.school_rounded,
                   size: 48,
-                  color: _green,
+                  color: AppColors.accent,
                 ),
               ),
               const SizedBox(height: 28),
@@ -119,7 +116,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 width: double.infinity,
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
-                  color: _card,
+                  color: AppColors.card,
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Column(
@@ -131,7 +128,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         style: TextStyle(
                           fontSize: 24,
                           fontWeight: FontWeight.w600,
-                          color: Colors.white,
+                          color: AppColors.textPrimary,
                         ),
                       ),
                     ),
@@ -139,7 +136,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     const Center(
                       child: Text(
                         'Tell us a little about you',
-                        style: TextStyle(fontSize: 14, color: Colors.white60),
+                        style: TextStyle(
+                          fontSize: 14,
+                          color: AppColors.textSecondary,
+                        ),
                       ),
                     ),
                     const SizedBox(height: 24),
@@ -159,7 +159,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w600,
-                        color: Colors.white,
+                        color: AppColors.textPrimary,
                       ),
                     ),
                     const SizedBox(height: 12),
@@ -181,15 +181,19 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                 onPressed: () => _removeSubject(i),
                                 icon: const Icon(
                                   Icons.close_rounded,
-                                  color: Colors.white54,
+                                  color: AppColors.iconMuted,
                                 ),
                               ),
                           ],
                         ),
                       ),
                     Center(
-                      child: IconButton.filledTonal(
+                      child: IconButton.filled(
                         onPressed: _addSubject,
+                        style: IconButton.styleFrom(
+                          backgroundColor: AppColors.accent,
+                          foregroundColor: AppColors.onAccent,
+                        ),
                         icon: const Icon(Icons.add_rounded),
                       ),
                     ),
@@ -203,8 +207,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 child: FilledButton(
                   onPressed: _saving ? null : _continue,
                   style: FilledButton.styleFrom(
-                    backgroundColor: _green,
-                    foregroundColor: Colors.black,
+                    backgroundColor: AppColors.accent,
+                    foregroundColor: AppColors.onAccent,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(14),
                     ),
@@ -215,7 +219,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           height: 22,
                           child: CircularProgressIndicator(
                             strokeWidth: 2.5,
-                            color: Colors.black,
+                            color: AppColors.onAccent,
                           ),
                         )
                       : const Text(

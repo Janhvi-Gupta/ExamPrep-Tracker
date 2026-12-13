@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'screens/splash_screen.dart';
+import 'theme/app_colors.dart';
 
 void main() {
   runApp(const ExamPrepApp());
@@ -16,10 +17,20 @@ class ExamPrepApp extends StatelessWidget {
       theme: ThemeData(
         useMaterial3: true,
         brightness: Brightness.dark,
-        scaffoldBackgroundColor: const Color(0xFF121212),
+        scaffoldBackgroundColor: AppColors.background,
         colorScheme: const ColorScheme.dark(
-          primary: Color.fromARGB(255, 168, 102, 187),
-          surface: Color(0xFF1E1E1E),
+          primary: AppColors.accent,
+          onPrimary: AppColors.onAccent,
+          surface: AppColors.card,
+          onSurface: AppColors.textPrimary,
+        ),
+        textSelectionTheme: const TextSelectionThemeData(
+          cursorColor: AppColors.accent,
+          selectionHandleColor: AppColors.accent,
+        ),
+        snackBarTheme: const SnackBarThemeData(
+          backgroundColor: AppColors.card,
+          contentTextStyle: TextStyle(color: AppColors.textPrimary),
         ),
       ),
       home: const SplashScreen(),
