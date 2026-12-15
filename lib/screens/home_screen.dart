@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
 import 'placeholder_screen.dart';
+import 'settings_screen.dart';
 import 'todo_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -17,9 +18,15 @@ class _HomeScreenState extends State<HomeScreen> {
     'Do it for ego.',
     "it's you vs you.",
     'academic comeback era.',
-    'lock in!!',
+    'Lockin lockin',
     'Yes you can!',
   ];
+
+  void _openSettings() {
+    Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => const SettingsScreen()),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -50,19 +57,31 @@ class _HomeScreenState extends State<HomeScreen> {
             Container(
               width: double.infinity,
               margin: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-              padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 20),
+              padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
               decoration: BoxDecoration(
                 color: AppColors.card,
                 borderRadius: BorderRadius.circular(16),
               ),
-              child: Text(
-                _quotes[_index],
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.textPrimary,
-                ),
+              child: Row(
+                children: [
+                  const SizedBox(width: 48),
+                  Expanded(
+                    child: Text(
+                      _quotes[_index],
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.textPrimary,
+                      ),
+                    ),
+                  ),
+                  IconButton(
+                    onPressed: _openSettings,
+                    icon: const Icon(Icons.settings_outlined),
+                    color: AppColors.accentSoft,
+                  ),
+                ],
               ),
             ),
             Expanded(

@@ -19,6 +19,13 @@ class StorageService {
     await prefs.setStringList(_subjectsKey, subjects);
   }
 
+  static Future<void> clearUser() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove(_nameKey);
+    await prefs.remove(_classKey);
+    await prefs.remove(_subjectsKey);
+  }
+
   static Future<bool> isOnboarded() async {
     final prefs = await SharedPreferences.getInstance();
     return prefs.containsKey(_nameKey);
@@ -49,7 +56,8 @@ class StorageService {
     final prefs = await SharedPreferences.getInstance();
     final raw = prefs.getStringList(_todosKey) ?? [];
     return raw
-        .map((item) =>TodoItem.fromJson(jsonDecode(item) as Map<String, dynamic>))
+        .map((item) =>
+            TodoItem.fromJson(jsonDecode(item) as Map<String, dynamic>))
         .toList();
   }
 }
