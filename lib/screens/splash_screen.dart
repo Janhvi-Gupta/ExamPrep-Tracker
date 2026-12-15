@@ -80,7 +80,7 @@ class _SplashScreenState extends State<SplashScreen>
                   ),
                   const SizedBox(height: 32),
                   const Text(
-                    'Study now',
+                    'StudySync',
                     style: TextStyle(
                       fontSize: 26,
                       fontWeight: FontWeight.w600,
@@ -89,7 +89,7 @@ class _SplashScreenState extends State<SplashScreen>
                   ),
                   const SizedBox(height: 6),
                   const Text(
-                    'be proud later',
+                    'study now, be proud later',
                     style: TextStyle(
                       fontSize: 18,
                       color: AppColors.textSecondary,

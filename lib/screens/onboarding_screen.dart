@@ -151,7 +151,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     const SizedBox(height: 14),
                     TextField(
                       controller: _classController,
-                      decoration: _decoration('Class / Year / Sem'),
+                      decoration: _decoration('Semester'),
                     ),
                     const SizedBox(height: 24),
                     const Text(

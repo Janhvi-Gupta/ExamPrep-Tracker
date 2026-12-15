@@ -155,7 +155,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             _infoCard(label: 'Name', child: _valueText(_name)),
                             const SizedBox(height: 12),
                             _infoCard(
-                              label: 'Class / Year / Sem',
+                              label: 'Semester',
                               child: _valueText(_classInfo),
                             ),
                             const SizedBox(height: 12),
